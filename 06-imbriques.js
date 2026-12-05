@@ -14,7 +14,15 @@
  */
 export const tousLesPrenoms = (personnes) => {
   // à compléter
+  const resultat = [];
+  for (const personne of personnes) {
+    for (const prenom of personne.prenoms) {
+      resultat.push(prenom);
+    }
+  }
+  return resultat;
 }
+
 
 /**
  * Reçoit un tableau de { nom, notes } où notes est un tableau de nombres.
