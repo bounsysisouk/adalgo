@@ -13,8 +13,16 @@
  * ]) → ["Ada", "Augusta", "Grace"]
  */
 export const tousLesPrenoms = (personnes) => {
-  // à compléter
-}
+  // à compléter // ✅ //
+  const resultat = [];
+  for (const personne of personnes) {
+    for (const prenom of personne.prenoms) {
+      resultat.push(prenom);
+    }
+  }
+  return resultat;
+};
+
 
 /**
  * Reçoit un tableau de { nom, notes } où notes est un tableau de nombres.
@@ -27,8 +35,17 @@ export const tousLesPrenoms = (personnes) => {
  * ]) → [{ nom: "Ada", total: 45 }, { nom: "Grace", total: 24 }]
  */
 export const totalPoints = (etudiantes) => {
-  // à compléter
-}
+  // à compléter // ✅ //
+  const resultat = [];
+  for (const etudiante of etudiantes) {
+    let total = 0;
+    for (const note of etudiante.notes) {
+      total += note;
+    }
+    resultat.push({ nom: etudiante.nom, total});
+  }
+  return resultat;
+};
 
 /**
  * Reçoit un tableau de { nom, competences } où competences est un tableau de strings.
@@ -42,8 +59,16 @@ export const totalPoints = (etudiantes) => {
  * ], "JS") → ["Ada"]
  */
 export const aMaitriseCompetence = (etudiantes, competence) => {
-  // à compléter
-}
+  // à compléter // ✅ //
+  const resultat = [];
+  for (const etudiante of etudiantes) {
+    if (etudiante.competences.includes(competence)) {
+      resultat.push(etudiante.nom);
+    }
+  }
+  return resultat;
+};
+
 
 /**
  * [FACULTATIF]
