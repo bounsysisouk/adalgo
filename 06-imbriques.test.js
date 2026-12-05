@@ -39,9 +39,29 @@ describe("aMaitriseCompetence", () => {
 });
 
 describe("projetsEnRetard", () => {
-  it.todo("à compléter")
+  it("Retourne les noms des projets qui ont au moins une tâche non terminée", () => {
+    expect(projetsEnRetard([
+    { nom: "Adapage", taches: [{ titre: "HTML", terminee: true }, { titre: "CSS", terminee: false }] },
+    { nom: "AdaQuiz", taches: [{ titre: "JSON", terminee: true }]}]))
+    .toEqual(["Adapage"])
+  });
+   it("Retourne un tableau vide si tout est terminé.", () => {
+    expect(
+      projetsEnRetard([
+        {nom: "AdaQuiz", taches: [{ titre: "JSON", terminee: true }],},
+      ]))
+      .toEqual([]);
+  });
+ 
 })
-
 describe("resumePromo", () => {
-  it.todo("à compléter")
+  it("Retourne meilleure, moinsBonne et moyenneGenerale", () => {
+    expect(resumePromo([
+    { nom: "Ada", notes: [18, 16, 20] },
+    { nom: "Grace", notes: [12, 14, 10] },
+    { nom: "Alan", notes: [15, 15, 15] }
+    ]))
+    .toEqual({ meilleure: "Ada", moinsBonne: "Grace", moyenneGenerale: 15 })
+  });
+  
 })
