@@ -42,7 +42,7 @@ export const totalPoints = (etudiantes) => {
     for (const note of etudiante.notes) {
       total += note;
     }
-    resultat.push({ nom: etudiante.nom, total});
+    resultat.push({ nom: etudiante.nom, total });
   }
   return resultat;
 };
@@ -83,8 +83,17 @@ export const aMaitriseCompetence = (etudiantes, competence) => {
  * ]) → ["Adapage"]
  */
 export const projetsEnRetard = (projets) => {
-  // à compléter
-}
+  // à compléter // ✅ //
+  const resultat = [];
+  for (const projet of projets) {
+    const enRetard = projet.taches.some((tache) => tache.terminee === false);
+    if (enRetard) {
+      resultat.push(projet.nom);
+    }
+  }
+  return resultat;
+};
+
 
 /**
  * [FACULTATIF]
@@ -104,4 +113,44 @@ export const projetsEnRetard = (projets) => {
  */
 export const resumePromo = (etudiantes) => {
   // à compléter
+  // Étape 1 : calculer la moyenne
+  const moyenne = (notes) => {
+    let somme = 0;
+    for (const note of notes) {
+      somme += note;
+    }
+    return somme / notes.length;
+  };
+  // Étape 2 : trouver meilleure / moins bonne
+
+  let meilleure = etudiantes[0].nom;
+  let moinsBonne = etudiantes[0].nom;
+  let moyenneMax = moyenne(etudiantes[0].notes);
+  let moyenneMin = moyenneMax;
+  let sommeTotale = 0;
+  let nbNotes = 0;
+
+  for (const etudiante of etudiantes) {
+    const moy = moyenne(etudiante.notes);
+    if (moy > moyenneMax) {
+      moyenneMax = moy;
+      meilleure = etudiante.nom;
+    }
+    if (moy < moyenneMin) {
+      moyenneMin = moy;
+      moinsBonne = etudiante.nom;
+    }
+    for (const note of etudiante.notes) {
+      sommeTotale += note;
+      nbNotes++;
+    }
+  }
+
+  return {
+    meilleure: meilleure,
+    moinsBonne: moinsBonne,
+    moyenneGenerale: sommeTotale / nbNotes
+  };
 }
+
+
