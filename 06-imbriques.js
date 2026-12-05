@@ -59,8 +59,16 @@ export const totalPoints = (etudiantes) => {
  * ], "JS") → ["Ada"]
  */
 export const aMaitriseCompetence = (etudiantes, competence) => {
-  // à compléter
-}
+  // à compléter // ✅ //
+  const resultat = [];
+  for (const etudiante of etudiantes) {
+    if (etudiante.competences.includes(competence)) {
+      resultat.push(etudiante.nom);
+    }
+  }
+  return resultat;
+};
+
 
 /**
  * [FACULTATIF]

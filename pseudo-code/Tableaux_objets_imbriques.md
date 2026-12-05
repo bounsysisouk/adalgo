@@ -13,6 +13,8 @@ INIT
    
 START
    resultat <- [] 
+   DEBUT de fonction tousLesPrenom(personnes)
+
         POUR CHAQUE personne DANS personnes FAIRE
 
             POUR CHAQUE prenom DANS personne.prenoms FAIRE
@@ -39,13 +41,14 @@ INIT
     
 START
     reusltat <- []
+    DEBUT de fonction totalPoints(etudinates)
     POUR CHAQUE etudiante DANS etudiantes FAIRE
 
         total <- 0
         POUR CHAQUE note DANS etudiante.notes FAIRE
             total <- total + note
         FIN POUR
-        
+
         resultat <- resultat + [{nom: etudiante.nom, total: total }]
     FIN POUR
 
@@ -59,12 +62,37 @@ FIN
 ----- text--
     VARIABLE
 
+    etudiantes : tableau de { nom: chaîne, competences: tableau de chaînes }
+    competence : chaîne
+    resultat   : tableau de chaînes
+    etudiante  : objet
+    possede    : booléen
+
  
 INIT
-    AFFICHER 
-    lIRE 
+    
 START
-   
+  resultat <- []
+DEBUT de fonction aMaitriserCompetence(etudiantes, competence)
+
+  POUR CHAQUE etudiante DANS etudiantes FAIRE
+    possede <- FAUX
+
+    POUR CHAQUE c DANS etudiante.competences FAIRE
+
+      SI c = competence ALORS
+        possede <- VRAI
+      FIN SI
+
+    FIN POUR
+
+    SI possede = VRAI ALORS
+      resultat <- resultat + [etudiante.nom]
+    FIN SI
+    
+  FIN POUR
+
+  RETOURNER resultat
 FIN
 ------
 
