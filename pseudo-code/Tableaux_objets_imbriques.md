@@ -29,13 +29,28 @@ FIN
 
 ----- text--
     VARIABLE
+    etudiantes: tableau de {nom: CHAINE, note: tableau de nombre ENTIER }
+    resultat: tableau de { nom: CHAINE, total: nombre ENTIER}
+    etudiante: OBJET
+    total: nombre ENTIER
+    note: nombre ENTIER
 
- 
 INIT
-    AFFICHER 
-    lIRE 
+    
 START
-   
+    reusltat <- []
+    POUR CHAQUE etudiante DANS etudiantes FAIRE
+
+        total <- 0
+        POUR CHAQUE note DANS etudiante.notes FAIRE
+            total <- total + note
+        FIN POUR
+        
+        resultat <- resultat + [{nom: etudiante.nom, total: total }]
+    FIN POUR
+
+    RETOURNER resultat
+    
 FIN
 ------
 

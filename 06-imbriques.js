@@ -13,7 +13,7 @@
  * ]) → ["Ada", "Augusta", "Grace"]
  */
 export const tousLesPrenoms = (personnes) => {
-  // à compléter
+  // à compléter // ✅ //
   const resultat = [];
   for (const personne of personnes) {
     for (const prenom of personne.prenoms) {
@@ -21,7 +21,7 @@ export const tousLesPrenoms = (personnes) => {
     }
   }
   return resultat;
-}
+};
 
 
 /**
@@ -35,8 +35,17 @@ export const tousLesPrenoms = (personnes) => {
  * ]) → [{ nom: "Ada", total: 45 }, { nom: "Grace", total: 24 }]
  */
 export const totalPoints = (etudiantes) => {
-  // à compléter
-}
+  // à compléter // ✅ //
+  const resultat = [];
+  for (const etudiante of etudiantes) {
+    let total = 0;
+    for (const note of etudiante.notes) {
+      total += note;
+    }
+    resultat.push({ nom: etudiante.nom, total});
+  }
+  return resultat;
+};
 
 /**
  * Reçoit un tableau de { nom, competences } où competences est un tableau de strings.

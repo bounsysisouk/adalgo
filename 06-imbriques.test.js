@@ -11,12 +11,18 @@ describe("tousLesPrenoms", () => {
   });
   it("Retourne un tableau vide si l'entrée est vide", () => {
     expect(tousLesPrenoms([])).toEqual([]);
-  })
-})
+  });
+});
 
 describe("totalPoints", () => {
-  it.todo("à compléter")
-})
+  it("Retourne un tableau de { nom, total } avec le total des notes de chaque étudiante", () => {
+    expect(totalPoints([{ nom: "Ada", notes: [12, 15, 18] }, { nom: "Grace", notes: [10, 14] }]))
+    .toEqual([{ nom: "Ada", total: 45 }, { nom: "Grace", total: 24 }])
+  });
+  it("Retourne un tableau vide si l'entrée est vide", () => {
+    expect(totalPoints([])).toEqual([]);
+  });
+});
 
 describe("aMaitriseCompetence", () => {
   it.todo("à compléter")
