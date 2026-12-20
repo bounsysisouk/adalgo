@@ -6,7 +6,9 @@
  * Retourne l'indice de la valeur dans le tableau, ou -1 si absente.
  * Sans .indexOf().
  */
-export const rechercheLineaire = (tableau, valeur) => { /* à compléter */ }
+export const rechercheLineaire = (tableau, valeur) => {
+    
+ }
 
 /**
  * Recherche dichotomique sur un tableau TRIÉ.
