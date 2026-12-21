@@ -8,17 +8,20 @@ import { rechercheLineaire, rechercheDict, triBulles, rechercheNative, triNatif,
 
 describe("rechercheLineaire", () => {
   it("Retourne l'indice de la valeur dans le tableau", () => {
-    expect(rechercheLineaire([3, 7, 2, 9], 7)).toEqual[1]
+    expect(rechercheLineaire([3, 7, 2, 9], 7)).toEqual[1];
   })
    it("Retourne -1 si la valeur est absente du tableau", () => {
-    expect(rechercheLineaire([3, 7, 2, 9], 5)).toEqual[-1]
+    expect(rechercheLineaire([3, 7, 2, 9], 5)).toEqual[-1];
   })
    it("Retourne 'entrer des valeurs' si le tableau est vide", () => {
-    expect(rechercheLineaire([])).toEqual["entrer des valeurs"]
+    expect(rechercheLineaire([])).toEqual["entrer des valeurs"];
   })
   it("Retourne 'mauvais type entrer' si un mauvaizs type est entrer", () => {
-    expect(rechercheLineaire([3, 7, 2, 9], "5")).toEqual["mauvais type entrer"]
-  })  
+    expect(rechercheLineaire([3, 7, 2, 9], "5")).toEqual["mauvais type entrer"];
+  }) 
+  it("Retourne la premiere occurence en cas de doublons", () => {
+    expect(rechercheLineaire([3, 7, 2, 2, 9], 2)).toEqual[2];
+  }) 
 });
 
 describe("rechercheDict", () => {

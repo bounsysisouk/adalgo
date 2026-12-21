@@ -7,7 +7,11 @@
  * Sans .indexOf().
  */
 export const rechercheLineaire = (tableau, valeur) => {
-    
+    for (let i = 0; i < tableau.length; i++) {
+      if (tableau[i] === valeur)
+        return i;
+    }
+    return -1;
  }
 
 /**
