@@ -112,7 +112,7 @@ export const projetsEnRetard = (projets) => {
  * ]) → { meilleure: "Ada", moinsBonne: "Grace", moyenneGenerale: 15 }
  */
 export const resumePromo = (etudiantes) => {
-  // à compléter
+  // à compléter // ✅ //
   // Étape 1 : calculer la moyenne
   const moyenne = (notes) => {
     let somme = 0;
