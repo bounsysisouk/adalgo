@@ -7,10 +7,10 @@
  * Sans .indexOf().
  */
 export const rechercheLineaire = (tableau, valeur) => {
-    for (let i = 0; i < tableau.length; i++) {
-      if (tableau[i] === valeur)
-        return i;
-    }
+for (let i = 0; i < tableau.length; i++) {
+  if (tableau[i] === valeur) 
+    return i;
+  }
     return -1;
  }
 
@@ -18,13 +18,38 @@ export const rechercheLineaire = (tableau, valeur) => {
  * Recherche dichotomique sur un tableau TRIÉ.
  * Retourne l'indice ou -1.
  */
-export const rechercheDict = (tableau, valeur) => { /* à compléter */ }
+export const rechercheDict = (tableau, valeur) => {
+  let gauche = 0;
+  let droite = tableau.length - 1;
+
+  while (gauche <= droite) {
+    const milieu = Math.floor((gauche + droite) / 2);
+    if (tableau[milieu] === valeur)
+      return milieu;
+    if (tableau[milieu] < valeur) 
+      gauche = milieu + 1;
+    else 
+      droite = milieu - 1;
+  }
+  return -1;
+}
 
 /**
  * Tri à bulles. Retourne un nouveau tableau trié.
  * Ne modifie pas le tableau original.
  */
-export const triBulles = (tableau) => { /* à compléter */ }
+export const triBulles = (tableau) => {
+  const temp = [...tableau];
+  const n = temp.length;
+  for (let i = 0; i < n - 1; i++) {
+    for (let j = 0; j < n - 1 - i; j++) {
+      if (temp[j] > temp[j + 1]) {
+        [temp[j], temp[j + 1]] = [temp[j+1], temp[j]];
+      }
+    }
+  }
+  return temp
+}
 
 /**
  * [FACULTATIF] Génère un tableau aléatoire de taille éléments,
